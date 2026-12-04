@@ -66,3 +66,7 @@ The source-grounded generator in `blog-content.js` needs `OPENAI_API_KEY`, reput
 ## Deploy
 
 Deploy the Next.js app to Vercel or Firebase App Hosting after configuring the required server secrets. Use a staging Firebase project and staging deployment before production. Keep `.env.local`, service-account keys, and user data out of Git.
+
+## GitHub Pages preview
+
+The public preview URL is `https://ritheshnk.github.io/testready-sdet-learning/`. A GitHub Actions workflow exports the educational pages as static files whenever code is pushed to `main`. GitHub Pages cannot run this repository's Next.js API routes, so learner account sync, admin publishing, server-backed feedback, and the live sample API are not available in this preview. The core lessons, company interview banks, search, and in-browser coding examples are available; use `npm run dev` locally for the full Next.js server features. In the repository, set **Settings → Pages → Build and deployment → Source** to **GitHub Actions** once if Pages is not already enabled.

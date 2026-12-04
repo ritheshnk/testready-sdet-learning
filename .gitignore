@@ -1,5 +1,6 @@
 node_modules/
 .next/
+.next-pages-build/
 out/
 .vercel/
 .env
@@ -9,3 +10,4 @@ out/
 npm-debug.log*
 *.log
 content/drafts/
+public/search-index.json

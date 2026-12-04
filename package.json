@@ -8,6 +8,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",
+    "generate:search-index": "node scripts/generate-search-index.js",
     "generate-blog-draft": "node scripts/generate-draft.js",
     "seed:admin": "node scripts/seed-admin.js"
   },

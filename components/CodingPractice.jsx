@@ -1,5 +1,6 @@
 'use client';
 import {useEffect,useRef,useState} from 'react';
+const basePath=process.env.NEXT_PUBLIC_BASE_PATH||'';
 
 export default function CodingPractice({challenges}){
  const [open,setOpen]=useState({}),[draft,setDraft]=useState({});
@@ -7,7 +8,7 @@ export default function CodingPractice({challenges}){
  const worker=useRef(null);
  useEffect(()=>{try{const saved=JSON.parse(localStorage.getItem('sdetCodingDrafts')||'{}');queueMicrotask(()=>setDraft(saved))}catch{}return()=>worker.current?.terminate()},[]);
  function saveDraft(id,value){const next={...draft,[id]:value};setDraft(next);try{localStorage.setItem('sdetCodingDrafts',JSON.stringify(next))}catch{}}
- function runPython(item){worker.current?.terminate();setRunState(current=>({...current,[item.id]:'Running Python…'}));const current=new Worker('/pyodide-worker.js',{type:'module'});worker.current=current;current.onmessage=({data})=>{if(data.type==='stdout'||data.type==='stderr')setRunState(state=>({...state,[item.id]:(state[item.id]||'')+(data.type==='stderr'?'\\nError: ':'\\n')+data.line}));if(data.type==='done'){setRunState(state=>({...state,[item.id]:data.result||'Python completed.'}));current.terminate()}if(data.type==='error'){setRunState(state=>({...state,[item.id]:'Python error: '+data.message}));current.terminate()}};current.postMessage({type:'run',code:item.python+'\\n\\n'+item.pythonTest})}
+ function runPython(item){worker.current?.terminate();setRunState(current=>({...current,[item.id]:'Running Python…'}));const current=new Worker(`${basePath}/pyodide-worker.js`,{type:'module'});worker.current=current;current.onmessage=({data})=>{if(data.type==='stdout'||data.type==='stderr')setRunState(state=>({...state,[item.id]:(state[item.id]||'\\n')+(data.type==='stderr'?'\\nError: ':'\\n')+data.line}));if(data.type==='done'){setRunState(state=>({...state,[item.id]:data.result||'Python completed.'}));current.terminate()}if(data.type==='error'){setRunState(state=>({...state,[item.id]:'Python error: '+data.message}));current.terminate()}};current.postMessage({type:'run',code:item.python+'\\n\\n'+item.pythonTest})}
  return <section className="coding-practice">
   <div className="coding-heading"><div className="eyebrow">SDET CODING WORKOUT</div><h2>Practise the code, then reveal a solution.</h2><p>Try each prompt first. Compare your approach with both Java and Python, then run the examples locally and add a test of your own.</p></div>
   <div className="coding-challenge-list">{challenges.map((item,index)=><article className="coding-challenge" key={item.id}>
