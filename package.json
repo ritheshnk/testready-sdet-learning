@@ -1,0 +1,33 @@
+{
+  "name": "testready",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint .",
+    "generate-blog-draft": "node scripts/generate-draft.js",
+    "seed:admin": "node scripts/seed-admin.js"
+  },
+  "dependencies": {
+    "firebase": "12.19.0",
+    "firebase-admin": "14.5.1",
+    "next": "16.4.6",
+    "pyodide": "^314.0.8",
+    "razorpay": "^2.9.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sql.js": "^1.16.0"
+  },
+  "devDependencies": {
+    "eslint": "^9.39.1",
+    "eslint-config-next": "16.4.6"
+  },
+  "overrides": {
+    "@firebase/firestore": {
+      "@grpc/grpc-js": "^1.14.7"
+    }
+  }
+}

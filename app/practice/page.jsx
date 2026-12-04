@@ -1,0 +1,3 @@
+import PracticeLab from '@/components/PracticeLab';
+export const metadata={title:'Testing practice lab',description:'Practice with instant quizzes, an in-browser CSS locator playground, a safe API endpoint, and timed mock interviews.'};
+export default function PracticePage(){return <><section className="page-hero"><div className="eyebrow">INTERACTIVE PRACTICE</div><h1>Learn by trying it.</h1><p>Everything in the practice lab runs with sample data. The locator playground stays in your browser; the API lab calls a local sample endpoint.</p></section><section className="content-shell"><PracticeLab/></section></>}

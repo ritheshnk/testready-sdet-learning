@@ -1,0 +1,4 @@
+import Link from 'next/link';
+import {roadmaps} from '@/lib/seed-content';
+export const metadata={title:'Software testing role roadmaps',description:'Accessible learning roadmaps for manual testing, automation, SDET, API, performance, mobile, and QA lead roles.'};
+export default function RoadmapsPage(){return <><section className="page-hero"><div className="eyebrow">ROLE-BASED LEARNING PATHS</div><h1>Choose where you want to go.</h1><p>Start with a guided path. The SDET roadmap now links the learning steps to detailed lessons and portfolio project briefs.</p></section><section className="content-shell roadmap-grid">{roadmaps.map(item=><Link className="track-card" href={`/roadmaps/${item.slug}`} key={item.id}><small>{item.nodes.length} learning nodes</small><h3>{item.role}</h3><p>{item.description}</p><span className="read-link">Open roadmap →</span></Link>)}</section></>}

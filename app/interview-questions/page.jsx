@@ -1,0 +1,5 @@
+import {qaQuestionSets} from '@/lib/seed-content';
+import {companyInterviewSets} from '@/lib/company-interviews';
+import CompanyInterviewBrowser from '@/components/CompanyInterviewBrowser';
+export const metadata={title:'Interview Prep for Testing Roles',description:'Company-wise interview preparation for QA and software testing roles, with detailed answers and round-based practice.'};
+export default function QuestionsPage(){return <><section className="page-hero interview-prep-hero"><div className="eyebrow">TESTREADY · QA CAREER PREP</div><h1>Interview Prep<span className="accent-text"> for testers.</span></h1><p>Choose a company to practise role-relevant QA interviews. Get model answers across manual testing, automation, API, SQL, security, and real project scenarios.</p><div className="prep-trust"><span>✦ Testing roles only</span><span>✦ Detailed model answers</span><span>✦ Fresher to experienced</span></div></section><section className="content-shell interview-prep-content"><CompanyInterviewBrowser companies={companyInterviewSets} topicSets={qaQuestionSets}/></section></>}

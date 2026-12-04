@@ -1,0 +1,4 @@
+import Link from 'next/link';
+import {frameworks} from '@/lib/seed-content';
+export const metadata={title:'Testing frameworks and tool guides',description:'Compare testing tools and patterns with code examples, trade-offs, and reviewed-version notes.'};
+export default function FrameworksPage(){return <><section className="page-hero"><div className="eyebrow">TOOLS AND DESIGN PATTERNS</div><h1>Choose testing tools with context.</h1><p>Concise guides show where a tool fits, its trade-offs, and starter code. Verify current versions against official documentation before adopting them.</p></section><section className="content-shell card-grid">{frameworks.map(item=><Link className="content-card" href={`/frameworks/${item.slug}`} key={item.id}><small>{item.category} · Last reviewed {item.lastReviewed}</small><h3>{item.title}</h3><p>{item.description}</p><span className="read-link">Open tool guide →</span></Link>)}</section></>}

@@ -1,0 +1,4 @@
+import Link from 'next/link';
+import {scenarios} from '@/lib/seed-content';
+export const metadata={title:'Software testing case scenarios',description:'Practice realistic testing scenarios with clarifying questions, test ideas and worked solutions.'};
+export default function ScenariosPage(){return <><section className="page-hero"><div className="eyebrow">WORKED CASE PRACTICE</div><h1>How would you test this?</h1><p>Write your own ideas first, then reveal a structured solution covering risk, test categories, edge cases, sample cases, bug reports, and automation.</p></section><section className="content-shell card-grid">{scenarios.map(scenario=><Link className="content-card" href={`/scenarios/${scenario.slug}`} key={scenario.id}><small>{scenario.level} · {scenario.estimatedMinutes} min</small><h3>{scenario.title}</h3><p>{scenario.problem}</p><span className="read-link">Try the scenario →</span></Link>)}</section></>}

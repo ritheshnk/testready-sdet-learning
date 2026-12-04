@@ -1,0 +1,11 @@
+node_modules/
+.next/
+out/
+.vercel/
+.env
+.env.*
+!.env.example
+!.env.local.example
+npm-debug.log*
+*.log
+content/drafts/

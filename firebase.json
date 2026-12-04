@@ -1,0 +1,1 @@
+{ "firestore": { "rules": "firestore.rules" }, "hosting": { "source": ".", "frameworksBackend": { "region": "asia-south1" }, "ignore": ["firebase.json", ".firebaserc", ".env", ".git", "node_modules", ".next"] } }

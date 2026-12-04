@@ -1,0 +1,5 @@
+import Link from 'next/link';
+import {notFound} from 'next/navigation';
+import {tracks,lessons} from '@/lib/seed-content';
+export function generateStaticParams(){return tracks.map(track=>({track:track.id}));}
+export default async function TrackPage({params}){const{track:trackId}=await params;const track=tracks.find(item=>item.id===trackId);if(!track)notFound();const trackLessons=lessons.filter(item=>item.trackId===trackId);return <><section className="page-hero"><div className="breadcrumbs"><Link href="/">Home</Link><span>›</span><Link href="/learn">Learn</Link><span>›</span>{track.title}</div><div className="eyebrow">LEARNING TRACK · {trackLessons.length} LESSONS</div><h1>{track.title}</h1><p>{track.description}</p></section><section className="content-shell"><div className="card-grid">{trackLessons.map((lesson,index)=><Link className="content-card" href={`/learn/${track.id}/${lesson.slug}`} key={lesson.id}><small>LESSON {index+1} · {lesson.minutes} MIN · {lesson.level}</small><h3>{lesson.title}</h3><p>{lesson.description}</p><span className="read-link">Read lesson →</span></Link>)}</div></section></>}

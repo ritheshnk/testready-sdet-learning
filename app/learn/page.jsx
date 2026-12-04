@@ -1,0 +1,4 @@
+import Link from 'next/link';
+import {tracks} from '@/lib/seed-content';
+export const metadata={title:'Learn software testing',description:'Follow structured tracks from testing fundamentals to AI quality engineering.'};
+export default function LearnPage(){return <><section className="page-hero"><div className="eyebrow">STRUCTURED TUTORIALS</div><h1>Learn software testing, step by step.</h1><p>Short lessons with examples, summary notes, common mistakes, mini quizzes, and previous/next navigation.</p></section><section className="content-shell track-grid">{tracks.map((track,index)=><Link className="track-card" href={`/learn/${track.id}`} key={track.id}><small>TRACK {String(index+1).padStart(2,'0')} · {track.lessons.length} lessons</small><h3>{track.title}</h3><p>{track.description}</p><span className="read-link">View lessons →</span></Link>)}</section></>}

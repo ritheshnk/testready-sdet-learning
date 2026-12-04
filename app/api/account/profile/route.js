@@ -1,0 +1,3 @@
+import {NextResponse} from 'next/server';
+import {getAdminDb,requireUser} from '@/lib/firebase-admin';
+export async function GET(request){const auth=await requireUser(request);if(auth.error)return NextResponse.json({error:auth.error},{status:auth.status});const db=getAdminDb();const ref=db.collection('users').doc(auth.user.uid);const snapshot=await ref.get();if(!snapshot.exists)await ref.set({uid:auth.user.uid,email:auth.user.email||'',displayName:auth.user.name||'',role:'learner',createdAt:new Date().toISOString(),updatedAt:new Date().toISOString()},{merge:true});return NextResponse.json({uid:auth.user.uid,email:auth.user.email,role:snapshot.exists?snapshot.get('role')||'learner':'learner'});}
