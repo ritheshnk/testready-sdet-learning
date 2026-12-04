@@ -1,0 +1,59 @@
+# TestReady static Pages deployment
+name: Build and deploy TestReady to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Generate the static search catalog
+        run: npm run generate:search-index
+      - name: Remove server-only API routes from the static build
+        run: mv app/api app/_api
+      - name: Prepare seeded static blog articles
+        run: node scripts/prepare-github-pages.js
+      - name: Allow GitHub Pages to serve Next.js assets
+        run: touch public/.nojekyll
+      - name: Build the static site
+        run: npm run build
+        env:
+          GITHUB_PAGES: 'true'
+          NEXT_PUBLIC_BASE_PATH: /testready-sdet-learning
+          NEXT_PUBLIC_GITHUB_PAGES: 'true'
+          NEXT_PUBLIC_SITE_URL: https://ritheshnk.github.io/testready-sdet-learning
+      - name: Upload the Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: .next-pages-build
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
