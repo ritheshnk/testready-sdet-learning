@@ -26,6 +26,16 @@ function lineMeaning(line,language,index){
   if(/^return\b/.test(t))return 'This returns a value to the caller and ends the current function call.';
   if(/\bprint\(/.test(t))return 'This writes a value to standard output so the example result is visible.';
  }
+ if(language==='Java'){
+  if(/^for\s*\(/.test(t))return 'This is a traditional for-loop header: initialize its state, check the continuation condition before each pass, then update state after the body.';
+  if(/^while\s*\(/.test(t))return 'This checks the loop condition before entering the body; the body can run zero times.';
+  if(/^do\s*\{/.test(t))return 'This starts a do-while body, which always executes once before its condition is evaluated.';
+  if(/^}\s*while\s*\(/.test(t)||/^}\s*while\b/.test(t))return 'This is the post-condition of a do-while loop; the trailing semicolon is required.';
+  if(/\bbreak\s*;/.test(t))return 'This exits the nearest loop immediately; later iterations are not visited.';
+  if(/\bcontinue\s*;/.test(t))return 'This skips the rest of the current pass and proceeds to the next condition/update.';
+  if(/^if\s*\(/.test(t))return 'This condition chooses whether the following block runs during the current iteration.';
+  if(/\+\+|--|\+=|-=/.test(t))return 'This changes loop state; verify that every path makes progress toward termination.';
+ }
  if(['Java','TestNG','Selenium','REST Assured','Appium'].includes(language)){
   if(/^@/.test(t))return 'This annotation supplies metadata that the test framework or tool reads at runtime.';
   if(/\bclass\b/.test(t))return 'This declares a type; methods and fields within the braces belong to that type.';
