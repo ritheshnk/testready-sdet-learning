@@ -25,6 +25,15 @@ Open `http://localhost:3000`. Public pages and practice work without Firebase cr
 5. Run `npm run seed:admin -- your-user@example.com` after the user signs in once. This privileged local setup command grants the `admin` role to that Firebase Auth account and writes an audit record. Protect the workstation/service credentials used for this step.
 6. Restart Next.js. The admin workspace is at `/admin` and checks the Firebase ID token plus the stored role on every server mutation.
 
+### Enable Google sign-in on the public GitHub Pages site
+
+1. In Firebase Console → Authentication → Sign-in method, enable **Google** and choose a support email.
+2. In Authentication → Settings → Authorized domains, add `ritheshnk.github.io` (and `localhost` for local development).
+3. In the GitHub repository, open **Settings → Secrets and variables → Actions → Variables** and add these repository variables from the Firebase Web App config: `FIREBASE_API_KEY`, `FIREBASE_AUTH_DOMAIN`, `FIREBASE_PROJECT_ID`, and `FIREBASE_APP_ID`.
+4. Push a commit or run the **Build and deploy TestReady to GitHub Pages** workflow again so Next.js can embed those public web config values at build time.
+
+These Firebase Web App values are client configuration and are visible in the downloaded site code. Protect the project with Firebase authorized domains, provider settings, and suitable security rules; never place service-account credentials in these variables. Google sign-in can authenticate on GitHub Pages after this setup. Cross-device learner progress and server-backed account features still require deploying the app with its API routes and Firebase Admin configuration; GitHub Pages is static hosting.
+
 No Firebase project credentials were supplied in this task, so the app is wired and configured by environment variables but cannot connect to a real database until you complete these steps.
 
 ## Implemented product areas

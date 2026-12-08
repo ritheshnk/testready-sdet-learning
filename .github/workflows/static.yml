@@ -43,6 +43,10 @@ jobs:
           NEXT_PUBLIC_BASE_PATH: /testready-sdet-learning
           NEXT_PUBLIC_GITHUB_PAGES: 'true'
           NEXT_PUBLIC_SITE_URL: https://ritheshnk.github.io/testready-sdet-learning
+          NEXT_PUBLIC_FIREBASE_API_KEY: ${{ vars.FIREBASE_API_KEY }}
+          NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN: ${{ vars.FIREBASE_AUTH_DOMAIN }}
+          NEXT_PUBLIC_FIREBASE_PROJECT_ID: ${{ vars.FIREBASE_PROJECT_ID }}
+          NEXT_PUBLIC_FIREBASE_APP_ID: ${{ vars.FIREBASE_APP_ID }}
       - name: Upload the Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
