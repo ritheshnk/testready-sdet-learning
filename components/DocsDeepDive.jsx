@@ -1,4 +1,6 @@
 import {getLessonExplanation} from '@/lib/docs-explanations';
+import Link from 'next/link';
+import {javaLoopExamples} from '@/lib/java-loop-examples';
 
 function lineMeaning(line,language,index){
  const t=line.trim();
@@ -62,8 +64,21 @@ export default function DocsDeepDive({doc}){
  const explanation=getLessonExplanation(doc.id);
  const expandedCode=explanation?.example||doc.code;
  const lines=expandedCode.split('\n');
+ const examples=javaLoopExamples[doc.id]||[];
+ const loopLessons=[
+  ['java-for-loops','for loop','Known count or index'],
+  ['java-enhanced-for-loops','Enhanced for','Read every value'],
+  ['java-while-loops','while loop','Repeat while a condition holds'],
+  ['java-do-while-loops','do-while loop','Run once before checking'],
+  ['java-break-continue-loops','break and continue','Control loop exits'],
+  ['java-nested-loops','Nested loops','Matrices and combinations'],
+  ['java-iterators-and-looping-collections','Iterators','Traverse or remove safely'],
+  ['java-loop-testing-and-debugging','Testing loops','Boundaries and termination']
+ ];
  return <div className="docs-deep-dive">
-  <section><h2>Detailed explanation</h2><p>{explanation?.concept||doc.summary}</p><p>{whyByLanguage[doc.language]||`In a testing workflow, ${doc.title.toLowerCase()} helps turn a requirement into repeatable evidence. Use it where the behavior can be observed and the result can guide a real engineering decision.`}</p></section>
+  {doc.id==='java-loops'&&<section className="docs-loop-index"><div className="eyebrow">JAVA LOOP GUIDE</div><h2>Every loop, in its own lesson</h2><p>Choose a loop family to see the syntax, trace each iteration, compare alternatives, and practise with tester-focused examples.</p><div className="docs-loop-grid">{loopLessons.map(([id,title,detail])=><Link href={`/docs/java-reference/${id}`} key={id}><b>{title}</b><span>{detail}</span><small>Open lesson →</small></Link>)}</div></section>}
+  <section><h2>Detailed explanation</h2><p>{explanation?.concept||doc.summary}</p><p>{explanation?.why||`In an SDET workflow, ${doc.title.toLowerCase()} helps turn the task “${doc.practice}” into repeatable evidence. Choose inputs that represent the requirement and assert the observable result.`}</p></section>
+  <section className="docs-career-levels"><h2>Learn it at your level</h2><div className="docs-career-grid"><article><span>01 · FOUNDATIONS</span><h3>Build the mental model</h3><p>Start with this lesson’s definition: {doc.summary} Then trace each statement in the example and predict its output.</p></article><article><span>02 · PRACTITIONER</span><h3>Apply the syntax</h3><p>{doc.practice}</p></article><article><span>03 · EXPERIENCED</span><h3>Review the engineering trade-off</h3><p>Watch for this failure mode: {doc.watch} Decide how the suite should detect it, explain it in diagnostics, and keep the check reliable in CI.</p></article></div></section>
   <section><h2>How to use this concept</h2><ol>{(explanation?.steps||[
    'State the behavior or risk you want to check and identify the input data required.',
    'Use the example syntax as a starting point; adapt names, boundaries, and setup to the product under test.',
@@ -71,6 +86,7 @@ export default function DocsDeepDive({doc}){
    'Assert an observable result and preserve enough context to reproduce a failure.'
   ]).map((step,index)=><li key={index}>{step}</li>)}</ol></section>
   <section><h2>Example walkthrough</h2><p>{explanation?.expected||'Follow each statement from its input through the action to the observable result. Change one value at a time, then compare the output with the expected behavior.'}</p><div className="docs-line-guide">{lines.map((line,index)=><div className="docs-line-row" key={`${index}-${line}`}><code>{line||' '}</code><span>{lineMeaning(line,doc.language,index)}</span></div>)}</div></section>
+  {examples.length>0&&<section className="docs-extra-examples"><div className="eyebrow">WORKED EXAMPLES · {examples.length}</div><h2>More syntax, outputs, and testing patterns</h2><p>Read the code first, predict the output, then compare it with the explanation. These examples move from core syntax to real test design.</p><div className="docs-extra-example-grid">{examples.map((item,index)=><article className="docs-extra-example" key={item.title}><div className="docs-extra-example-meta"><span>EXAMPLE {index+1}</span><b>{item.level}</b></div><h3>{item.title}</h3><pre><code>{item.code}</code></pre><div className="docs-example-output"><b>Expected result</b><pre>{item.output}</pre></div><p>{item.note}</p></article>)}</div></section>}
   <section className="docs-deep-exercise"><h2>Practice, then check your answer</h2><p><b>Exercise:</b> {explanation?.exercise||doc.practice}</p><p><b>What to verify:</b> Include the normal case, an important boundary or negative case, and a clear expected result. Run it twice to confirm the result is repeatable.</p><details><summary>Suggested solution approach</summary><p>{explanation?.solution||`Start by writing down the expected result for each input. Apply the ${doc.language||'testing'} syntax shown above, keep setup isolated, and assert the result explicitly. Compare the result to the behavior described in the lesson: ${doc.watch}`}</p></details></section>
  </div>;
 }

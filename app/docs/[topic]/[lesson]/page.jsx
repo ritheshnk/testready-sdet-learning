@@ -3,7 +3,6 @@ import {notFound} from 'next/navigation';
 import {allDocs,docsTracks,findDoc} from '@/lib/docs-content';
 import DocsCode from '@/components/DocsCode';
 import DocsPlayground from '@/components/DocsPlayground';
-import DocsLessonGuide from '@/components/DocsLessonGuide';
 import DocsDeepDive from '@/components/DocsDeepDive';
 
 function DocsNavigation({className,current}){
@@ -21,8 +20,6 @@ export default async function DocsLessonPage({params}){
    <div className="docs-breadcrumb"><Link href="/docs">Documentation</Link><span>›</span><span>{doc.trackTitle}</span></div>
    <div className="docs-article-kicker">{doc.language||'FOUNDATION'} · FREE LESSON {index+1} OF {allDocs.length}</div>
    <h1>{doc.title}</h1><p className="docs-lead">{doc.summary}</p>
-   <div className="docs-article-callout"><b>What you will learn</b><p>{doc.summary} Use the explanation, worked example, and practice below to apply it in a testing context.</p></div>
-   <DocsLessonGuide language={doc.language} title={doc.title}/>
    <DocsDeepDive doc={doc}/>
    <section className="docs-live-coding"><h2>Worked example and interactive practice</h2><p>First trace the example and expected behavior. Then edit the runnable sample where browser execution is supported; for other topics, record your solution and compare it with the review guidance.</p>{doc.language==='Text'||doc.language==='Examples'?<div className="docs-example">{doc.code}</div>:<DocsCode language={doc.language} code={doc.code}/>}<DocsPlayground doc={doc}/></section>
    <section className="docs-watch"><h2>Common mistake to avoid</h2><p>{doc.watch}</p></section>
